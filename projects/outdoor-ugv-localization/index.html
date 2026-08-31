@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3D Localization for Outdoor UGVs — EKF Multi-Sensor Fusion — Abdalrhman Gamal</title>
-<meta name="description" content="Robust 3D localization for Clearpath Jackal & Panther UGVs: dual-EKF fusion of RTK-GNSS, 9-DOF IMU, wheel odometry, and RealSense visual odometry. <1 cm median APE over a ~2 km field run.">
+<meta name="description" content="Robust 3D localization for Clearpath Jackal & Husarion Panther UGVs: dual-EKF fusion of RTK-GNSS, 9-DOF IMU, wheel odometry, and RealSense visual odometry. <1 cm median deviation from RTK over a ~2 km field run.">
 <meta name="theme-color" content="#5b3fa0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,7 +88,7 @@ figure figcaption{font-size:13px;color:var(--text-muted);padding:12px 18px;backg
     <h1>3D Localization for Outdoor UGVs — <span class="grad">EKF Multi-Sensor Fusion</span></h1>
     <div class="role">Robotics Software Engineer</div>
     <p class="phero-sub">
-      A robust 3D localization system for Clearpath <strong>Jackal and Panther</strong> UGVs in complex
+      A robust 3D localization system for <strong>Clearpath Jackal and Husarion Panther</strong> UGVs in complex
       outdoor terrain — fusing RTK-GNSS, a 9-DOF IMU, wheel odometry, and RealSense visual odometry through
       a <strong>dual-EKF</strong> architecture, tuned to bridge GNSS degradation from multipath and outages.
     </p>
@@ -108,8 +108,8 @@ figure figcaption{font-size:13px;color:var(--text-muted);padding:12px 18px;backg
 <!-- COVER -->
 <div class="container">
   <figure>
-    <img src="panther.jpg" alt="Clearpath Panther UGV operating in rough outdoor terrain">
-    <figcaption>The Clearpath Panther UGV on rough terrain — a real field platform for the localization stack.</figcaption>
+    <img src="panther.jpg" alt="Husarion Panther UGV operating in rough outdoor terrain">
+    <figcaption>The Husarion Panther UGV on rough terrain — a real field platform for the localization stack.</figcaption>
   </figure>
 </div>
 
@@ -117,7 +117,7 @@ figure figcaption{font-size:13px;color:var(--text-muted);padding:12px 18px;backg
 <section>
   <div class="container">
     <div class="metrics">
-      <div class="metric-card"><div class="metric-val">&lt;1 cm</div><div class="metric-label">Median absolute pose error</div></div>
+      <div class="metric-card"><div class="metric-val">&lt;1 cm</div><div class="metric-label">Median deviation from RTK</div></div>
       <div class="metric-card"><div class="metric-val">~2 km</div><div class="metric-label">Distance travelled</div></div>
       <div class="metric-card"><div class="metric-val">~11 min</div><div class="metric-label">Continuous field run</div></div>
       <div class="metric-card"><div class="metric-val">4 → 1</div><div class="metric-label">Sensors → dual-EKF state</div></div>
@@ -172,8 +172,8 @@ figure figcaption{font-size:13px;color:var(--text-muted);padding:12px 18px;backg
     <h2>Benchmarked against RTK with evo</h2>
     <p>
       I evaluated the fused estimate rigorously against the RTK reference using <strong>evo</strong>, over a
-      <strong>~11-minute field run covering ~2 km</strong>. The result: a <strong>median absolute pose error
-      under 1 cm</strong>, with the fused estimate staying smooth through GPS glitches the raw signal couldn't
+      <strong>~11-minute field run covering ~2 km</strong>. The result: the fused estimate tracked RTK to a <strong>median deviation
+      under 1 cm</strong> while the fix held, with the fused estimate staying smooth through GPS glitches the raw signal couldn't
       survive.
     </p>
     <figure>
@@ -181,12 +181,12 @@ figure figcaption{font-size:13px;color:var(--text-muted);padding:12px 18px;backg
       <figcaption>RTK-GPS vs. fused-odometry XY trajectory — the fused estimate tracks the RTK reference across the full loop.</figcaption>
     </figure>
     <figure>
-      <img src="result1.png" alt="Absolute pose error over time — fused error stays low while raw GPS spikes">
-      <figcaption>Absolute pose error over the run: median/mean stay low (shaded band) while raw GNSS spikes to metres — the fusion rejects the glitches.</figcaption>
+      <img src="result1.png" alt="Deviation from RTK over time — the fused estimate stays low while raw GPS spikes">
+      <figcaption>Deviation from the RTK trajectory over the run: median/mean stay low (shaded band) while raw GNSS spikes to metres — the fusion rejects the glitches.</figcaption>
     </figure>
     <figure>
-      <img src="result2.png" alt="3D trajectory coloured by absolute pose error">
-      <figcaption>3D trajectory coloured by absolute pose error against the reference path.</figcaption>
+      <img src="result2.png" alt="3D trajectory coloured by deviation from the RTK trajectory">
+      <figcaption>3D trajectory coloured by deviation from the RTK trajectory.</figcaption>
     </figure>
   </div>
 </section>
@@ -197,7 +197,7 @@ figure figcaption{font-size:13px;color:var(--text-muted);padding:12px 18px;backg
     <div class="section-label">Result</div>
     <h2>Deployed on real field platforms</h2>
     <p>
-      The stack runs on <strong>real Clearpath Jackal and Panther platforms</strong> in the field — delivering
+      The stack runs on <strong>real Clearpath Jackal and Husarion Panther platforms</strong> in the field — delivering
       a localization estimate that holds sub-centimetre agreement with RTK while remaining robust to the GNSS
       failures that make outdoor autonomy hard.
     </p>

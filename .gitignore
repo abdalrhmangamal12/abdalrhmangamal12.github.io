@@ -14,3 +14,9 @@ Thumbs.db
 
 # large local videos (use YouTube embeds instead)
 *.mp4
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
