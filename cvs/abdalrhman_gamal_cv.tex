@@ -1,0 +1,246 @@
+%==============================================================================
+%  Abdalrhman Gamal — Robotics Software Engineer
+%  Single source of truth for the CV. Compile with:  pdflatex abdalrhman_gamal_cv.tex
+%
+%------------------------------------------------------------------ EDITING --
+%  Rebuild after any change:   pdflatex abdalrhman_gamal_cv.tex
+%  No LaTeX installed? Upload this one file to overleaf.com and it compiles as is.
+%
+%  WHERE THINGS LIVE
+%    Contact details ............ \begin{center} block, just below \begin{document}
+%    Summary .................... TARGET BLOCK. Rewrite this per application;
+%                                 everything below it is role-independent.
+%    Skills ..................... one \skillrow{Category}{comma, separated, items}
+%    A job ...................... \role{Job title}{Type}{Employer --- Location}{Dates}
+%                                 followed by \begin{tight} ... \end{tight} bullets
+%    A project .................. \project{Name}{URL}{Description}
+%
+%  HOUSE RULES (keep these and it stays readable)
+%    - One \item = one accomplishment. Lead with what you did, not the tooling.
+%    - Bold the number, not the buzzword:  \textbf{under 1\,cm median error}
+%    - Special characters must be escaped:  %  &  _  #   ->   \%  \&  \_  \#
+%    - Thin space before units:  2\,km   10\,cm   20\,Hz
+%    - Adding a bullet may push to page 3. Check the PDF; cut, don't shrink margins.
+%==============================================================================
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Make the PDF text layer extractable: without this, pdfTeX writes fi/fl ligatures
+% and en-dashes as glyphs with no Unicode mapping, so copy-paste and ATS parsers
+% silently drop them ("field" -> "eld", "6--8" -> "68").
+\input{glyphtounicode}
+\pdfgentounicode=1
+% glyphtounicode fixes the dashes, but T1 fi/fl ligatures still emit raw slot bytes
+% (0x1C/0x1D) that extract as nothing. Suppress the f-ligatures outright: visually
+% near-identical at 10pt, and the text layer stays plain ASCII for ATS parsers.
+\usepackage{lmodern}   % scalable Type1 outlines, not bitmap EC
+\usepackage[expansion=false,protrusion=false]{microtype}
+\DisableLigatures[f]{encoding = T1, family = *}
+\usepackage[margin=0.55in,bottom=0.5in,top=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+
+%------------------------------------------------------------------ style ----
+\definecolor{accent}{HTML}{2F2A45}
+\definecolor{rule}{HTML}{B9B4C7}
+\definecolor{muted}{HTML}{4A4658}
+
+\hypersetup{
+  colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdftitle={Abdalrhman Gamal — Robotics Software Engineer},
+  pdfauthor={Abdalrhman Gamal}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+
+\titleformat{\section}
+  {\color{accent}\large\bfseries\scshape}{}{0em}{}[\vspace{-6pt}\color{rule}\hrule height 0.8pt]
+\titlespacing*{\section}{0pt}{9pt}{6pt}
+
+% Experience entry:  \role{Title}{Employment type}{Organisation, location}{Dates}
+\newcommand{\role}[4]{%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1}\ifblank{#2}{}{\ \ {\small\color{muted}\textbar\ #2}} & {\small\color{muted}#4} \\[1pt]
+    {\small\itshape\color{muted}#3} &
+  \end{tabular*}\vspace{2pt}%
+}
+
+% Project entry:  \project{Name}{URL}{One-line description}
+\newcommand{\project}[3]{%
+  \item \textbf{#1} \hfill \href{#2}{\small\color{muted}[write-up]}\\ #3%
+}
+
+\newlist{tight}{itemize}{1}
+\setlist[tight]{leftmargin=13pt,itemsep=1.5pt,topsep=2.5pt,parsep=0pt,label=\textbullet}
+
+\newcommand{\skillrow}[2]{\textbf{#1:} #2\\[2pt]}
+
+%================================================================== header ====
+\begin{document}
+
+\begin{center}
+  {\Huge\bfseries\color{accent} Abdalrhman Gamal}\\[3pt]
+  {\large\color{muted} Robotics Software Engineer \ \textbar\ \ SLAM, State Estimation \& Autonomy}\\[6pt]
+  {\small
+    Cairo, Egypt (open to remote) \ \textbar\ \ +20 106 602 1057 \ \textbar\ \
+    \href{mailto:abdalrahmangamal1999@gmail.com}{abdalrahmangamal1999@gmail.com}\\[3pt]
+    \href{https://abdalrhmangamal12.github.io/}{\textbf{Portfolio: abdalrhmangamal12.github.io}} \ \textbar\ \
+    \href{https://www.linkedin.com/in/abdalrhman-gamal-53281a248}{LinkedIn} \ \textbar\ \
+    \href{https://github.com/abdalrhmangamal12}{GitHub} \ \textbar\ \
+    \href{https://www.upwork.com/freelancers/~011dae3b80d2c48f09}{Upwork}
+  }
+\end{center}
+\vspace{2pt}
+
+%================================================================= summary ====
+% ---------------------------- TARGET BLOCK ----------------------------------
+\section{Summary}
+Robotics software engineer building autonomy stacks in \textbf{modern C++ on ROS~2}: real-time
+concurrent pipelines, DDS middleware carrying high-bandwidth sensor data, and the state estimation
+and navigation on top of it. I take systems from sensor drivers and calibration through to
+production on NVIDIA Jetson. On a 2\,km outdoor run my fused estimate tracked RTK to
+\textbf{under 1\,cm median error} while bridging multipath and dropouts, and the mobile mapping pipeline I built for JAWESO
+maps to \textbf{better than 10\,cm absolute accuracy}. Currently fine-tuning
+\textbf{VLA policies ($\pi_{0.5}$, NVIDIA GR00T)} for bimanual manipulation.
+% --------------------------- END TARGET BLOCK -------------------------------
+
+%================================================================== skills ====
+\section{Technical Skills}
+{\small
+\skillrow{Modern C++}{C++17/20, concurrency and multithreading, lock-free and real-time constraints, RAII, templates, CMake, profiling and debugging}
+\skillrow{Middleware \& Real-Time}{ROS~2 / ROS~1, Fast DDS (QoS profiles, shared-memory transport, large-message and fragmentation tuning), micro-ROS, MAVLink, MQTT}
+\skillrow{Estimation \& SLAM}{FAST-LIO2, Point-LIO, LIO-SAM, Cartographer, SLAM Toolbox; factor-graph optimization (GTSAM / iSAM2), EKF/UKF, ICP / GICP / NDT scan matching, loop closure}
+\skillrow{Sensor Fusion}{RTK-GNSS, tactical-grade IMU, wheel and visual odometry, LiDAR-IMU calibration, multi-sensor time synchronisation}
+\skillrow{Autonomy \& Manipulation}{Nav2 (custom costmap layers, traversability \& planner plugins), semantic + geometric terrain costing, MeshNav, MoveIt~2, ros2\_control, PX4 / EKF2 external vision}
+\skillrow{Perception \& Learning}{PCL, Open3D, OpenCV, Eigen; PyTorch, TensorRT; VLA policy fine-tuning ($\pi_{0.5}$, NVIDIA GR00T), imitation learning, bimanual manipulation}
+\skillrow{Platforms}{NVIDIA Jetson, Ouster / Velodyne, RealSense, ZED, Clearpath \& Robotnik UGVs, Unitree Go2, Docker, Linux, Isaac Sim, Gazebo
+}
+
+%============================================================== experience ====
+\section{Professional Experience}
+
+\role{Robotics Software Engineer}{Full-time}{Wakeb Data --- Cairo, Egypt}{Jan 2025 -- Present}
+\begin{tight}
+  \item Own autonomy and system integration for industrial UGV fleets running on \textbf{Husarion Panther,
+        Clearpath Jackal}, Unitree Go2 and Robotnik platforms, deployed across industrial and logistics sites.
+  \item Built the outdoor localization stack fusing wheel odometry, multiple tactical-grade IMUs and
+        \textbf{RTK-GNSS} (Fixposition, Septentrio AntaRx-Si3) with ZED and RealSense depth cameras.
+  \item Wrote \textbf{custom Nav2 costmap layers, navigation plugins and MeshNav terrain
+        planners in modern C++}, running as concurrent real-time pipelines across the ROS~2 stack and
+        covering indoor, outdoor and GPS-denied sites.
+  \item Wrote a \textbf{custom Nav2 traversability layer} that scores terrain by combining
+        \textbf{semantic segmentation with geometric features}, so the planner separates ground that
+        is geometrically flat from ground the robot can actually drive.
+  \item Put the stack into production on \textbf{NVIDIA Jetson} using Docker and ROS~2 with Fast DDS.
+        Fleet telemetry goes out over MQTT, and everything is validated in Isaac Sim and Gazebo
+        before it reaches the field.
+\end{tight}
+\vspace{4pt}
+
+\role{Robotics Software Engineer --- Drone Autonomy}{Part-time}{SafeSight --- Remote}{Feb -- Aug 2026}
+\begin{tight}
+  \item Built real-time \textbf{LiDAR-inertial odometry feeding PX4 as external vision}, so inspection
+        drones could hold position and fly autonomously in \textbf{GPS-denied} underground and
+        industrial sites. Without it EKF2 falls into dead-reckoning within seconds.
+  \item Ran two tightly-coupled iterated-EKF backends, \textbf{FAST-LIO2 and Point-LIO}, on an Ouster
+        OS1-128 and VectorNav VN-310, and integrated both into \textbf{PX4 EKF2} over MAVLink with
+        covariance scaling and delay compensation.
+  \item Tuned \textbf{Fast DDS shared-memory transport} to carry 6--8\,MB point clouds at 20\,Hz
+        without packet loss, through message sizing, fragmentation and kernel socket buffers.
+  \item Tracked down position-hold instability from flight logs and isolation flights, then added
+        failsafe gating that drops back to Altitude mode when aiding is lost.
+\end{tight}
+\vspace{4pt}
+
+\role{Robotics Software Engineer --- Mobile Mapping}{Contract}{JAWESO --- Remote}{Jul -- Dec 2024}
+\begin{tight}
+  \item Built the mapping and localization pipeline behind the \textbf{Panora} mobile mapping product
+        line, which maps to \textbf{better than 10\,cm absolute accuracy} for digital-twin work.
+  \item Fused dual LiDAR (2\,$\times$\,640k pts/s), dual RTK-GNSS, IMU, wheel odometry and visual SLAM
+        with 200\,MP-class panoramic imaging into a single georeferenced state on ROS~2. Most of the
+        work was \textbf{time synchronisation} and \textbf{multi-camera calibration} across the rig.
+  \item Tested on urban and railway corridors in Germany under a wide range of GNSS conditions.
+\end{tight}
+\vspace{4pt}
+
+\role{Computer Vision Engineer}{Contract}{OXO Technology --- Madrid, Spain (remote)}{Jan -- Jun 2024}
+\begin{tight}
+  \item Built stereo-vision detection and point-cloud processing for medical \textbf{VR applications},
+        with colour-based detection and 3D spatial analysis in PCL and Open3D.
+  \item Automated \textbf{dental shell generation}, turning raw intraoral scans into watertight,
+        multi-thickness shells ready for CAD export and \textbf{3D printing}. Replaced hours of manual
+        mesh editing per case.
+\end{tight}
+\vspace{4pt}
+
+\role{Freelance Robotics Software Engineer}{Top Rated Plus}{Upwork --- Remote}{Mar 2024 -- Present}
+\begin{tight}
+  \item Deliver SLAM, navigation and manipulation systems for international clients: custom Nav2
+        controllers in C++ (Pure Pursuit with a ZeroCBF safety filter), a vision-guided 7-DOF dental
+        robot with force-compliant contact, and closed-loop \textbf{seam tracking for robotic welding}
+        with a full hand-eye calibration chain.
+  \item Built a ROS~2 and \textbf{NVIDIA Isaac Sim} cloud hardware-in-the-loop rig linking a Jetson
+        Orin Nano to an AWS server, designed to scale to multiple robots.
+\end{tight}
+
+%================================================================ projects ====
+\section{Selected Projects}
+\begin{tight}[label={},leftmargin=0pt,itemsep=4pt]
+  \project{GPS-Denied Drone Navigation --- LiDAR-Inertial Odometry into PX4}
+    {https://abdalrhmangamal12.github.io/projects/safesight/}
+    {\small Tightly-coupled iterated-EKF odometry (FAST-LIO2, Point-LIO) on an Ouster OS1-128 and
+     VectorNav VN-310, fed to \textbf{PX4 EKF2 as external vision} over MAVLink so a drone can hold
+     position underground with no GNSS. Includes the \textbf{Fast DDS transport tuning} that moves
+     6--8\,MB clouds at 20\,Hz without loss, and failsafe gating on aiding loss.}
+
+  \project{3D Localization for Outdoor UGVs --- Dual-EKF Multi-Sensor Fusion}
+    {https://abdalrhmangamal12.github.io/projects/outdoor-ugv-localization/}
+    {\small Dual-EKF fusion of RTK-GNSS, a 9-DOF IMU, wheel odometry and RealSense visual odometry,
+     tuned to carry through GNSS multipath and dropouts. Benchmarked with \texttt{evo} against the RTK trajectory over a
+     \textbf{2\,km field run}: \textbf{under 1\,cm median deviation} while RTK held fix, and smooth
+     bridging through multipath and dropouts where the raw signal jumped by metres. Runs on Clearpath Jackal and Husarion Panther.}
+
+  \project{High-Precision Mobile Mapping --- Panora}
+    {https://abdalrhmangamal12.github.io/projects/high-precision-mobile-mapping/}
+    {\small Survey-grade georeferenced mapping to \textbf{better than 10\,cm absolute accuracy},
+     fusing dual LiDAR, dual RTK-GNSS, IMU, wheel odometry and visual SLAM with 200\,MP-class
+     panoramic imaging. The hard parts were time synchronisation and multi-camera calibration
+     across the whole rig.}
+
+  \project{Vision-Guided Dental-Cleaning Robot}
+    {https://abdalrhmangamal12.github.io/projects/dental-cleaning-robot/}
+    {\small 3D vision driving a 7-DOF arm with contact and force sensing for compliant, contact-safe
+     manipulation on a patient-facing task, with real-time surface-following motion.}
+
+%  TEMPLATE --- fill in and uncomment once you decide what you want to state publicly.
+%  \project{VLA Policy Deployment for Bimanual Manipulation}
+%    {URL or portfolio page}
+%    {\small Fine-tuned $\pi_{0.5}$ and NVIDIA GR00T policies on a bimanual setup.
+%     ADD: which arms, how many demonstrations, and the success rate you measured.}
+\end{tight}
+
+%=============================================================== education ====
+\section{Education}
+\role{B.Sc. Mechatronics Engineering}{}{Faculty of Engineering, Ain Shams University --- Cairo, Egypt}{2018 -- 2023}
+
+%========================================================== certifications ====
+\section{Certifications}
+{\small
+Self-Driving Car Engineer, Sensor Fusion Engineer, and Robotics Software Engineer Nanodegrees,
+Udacity (2023--24) \ \textbar\ \ Deep Learning Specialization, DeepLearning.AI (2023)
+}
+
+%=============================================================== languages ====
+\section{Languages}
+{\small \textbf{English:} Fluent \ \textbar\ \ \textbf{Arabic:} Native}
+
+\end{document}
